@@ -1,20 +1,23 @@
 class Solution {
 public:
     int characterReplacement(string s, int k) {
-        unordered_set<char> st(s.begin(),s.end());
-        int resp = 0;
-        for(char c : st){
-            int l = 0, cnt = 0;
-            for(int r=0;r<s.size();r++){
-                if(s[r] == c) cnt++;
-                
-                while((r-l+1) - cnt > k){
-                    if(s[l] == c) cnt--;
-                    l++;
-                }
-                resp = max(resp,r-l+1);
+        vector<int> freq(26);
+
+        int left =0, maxFreq =0, maxLength =0;
+
+        for(int right=0;right<s.size();right++){
+            int index = s[right]-'A';
+            freq[index]++;
+            maxFreq = max(maxFreq,freq[index]);
+
+            // should be 'window size - maxFreq <= k'
+            while((right-left+1) - maxFreq > k)
+            {
+                freq[s[left]-'A']--;
+                left++;
             }
+            maxLength = max(maxLength, right-left+1);
         }
-        return resp;
+        return maxLength;
     }
 };
